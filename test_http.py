@@ -7,17 +7,19 @@ async def main():
         print("Connected to MCP HTTP server")
 
         tools = await client.list_tools()
+        names = {tool.name for tool in tools}
 
-        print("\nAvailable tools:")
-        for tool in tools:
-            print(tool.name)
+        assert {"add", "health_check", "get_environment"} <= names
+        print("PASS: Required tools available")
 
         result = await client.call_tool(
             "add", {"a": 10, "b": 20}
         )
 
-        print("\nCalculator result:")
-        print(result)
+        assert not result.is_error
+        assert result.data == 30
+
+        print("PASS: Calculator returned 30")
 
 
 if __name__ == "__main__":

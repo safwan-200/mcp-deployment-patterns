@@ -546,3 +546,58 @@ validated across distributed server instances.
 The final PASS results represent successful functional validation,
 not first-attempt success or production readiness.
 
+
+## Revision Update - December 16, 2026
+
+### Cross-Platform Compatibility
+
+The README now provides Windows PowerShell and Linux/macOS Bash instructions. The pywin32 dependency is restricted to Windows using a platform-specific environment marker.
+
+### Secure Authentication
+
+The authentication client now reads MCP_AUTH_TOKEN directly from the environment. Manual token entry and clipboard-based credential transfer have been removed from the recommended workflow.
+
+Automated negative authentication tests verify that missing and invalid bearer tokens return HTTP 401 Unauthorized.
+
+Both negative authentication tests passed during local validation.
+
+### Automated Testing and Continuous Integration
+
+A pytest integration suite was implemented to generate temporary credentials, start servers, execute functional tests, and terminate server processes after testing.
+
+The GitHub Actions workflow is configured for Ubuntu, Windows, and macOS on pushes and pull requests.
+
+Node.js and MCP Inspector are not required for automated integration testing.
+
+### Rate-Limiting Improvements
+
+The generic RuntimeError was replaced with FastMCP's native ToolError.
+
+The revised implementation preserves tenant-specific request limits and recovery behavior.
+
+ToolError does not directly expose an interface for setting HTTP response status codes or headers. The current implementation therefore retains MCP-level rate limiting rather than HTTP 429 responses with Retry-After headers.
+
+HTTP middleware or an authenticated API gateway is recommended for production transport-level rate limiting. Distributed deployments should use shared rate-limit storage.
+
+### Revision Test Results
+
+| Test | Result |
+|---|---|
+| Valid environment-based authentication | PASS |
+| Missing token rejection | PASS |
+| Invalid token rejection | PASS |
+| HTTP integration | PASS |
+| Multi-tenant integration | PASS |
+| Rate-limiting integration | PASS |
+| Updated ToolError regression test | PASS |
+
+The initial automated integration suite completed with four passing test cases in 80.65 seconds.
+
+Following the ToolError modification, the targeted rate-limiting regression test passed in 66.92 seconds.
+
+Testing was performed on Windows with Python 3.12.10, FastMCP 4.2.6, and pytest 9.2.0.
+
+Cross-platform validation passed on Ubuntu, Windows, and macOS through GitHub Actions on December 16, 2026 (commit ce35850). Total workflow duration: 2 minutes 14 seconds.
+
+
+Final regression testing on December 16, 2026: all four integration cases passed in 82.76 seconds after the rate-limiting exception update.
