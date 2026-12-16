@@ -597,7 +597,7 @@ Following the ToolError modification, the targeted rate-limiting regression test
 
 Testing was performed on Windows with Python 3.12.10, FastMCP 4.2.6, and pytest 9.2.0.
 
-Linux and macOS validation remains pending GitHub Actions execution.
+Cross-platform validation passed on Ubuntu, Windows, and macOS through GitHub Actions on December 16, 2026 (commit ce35850). Total workflow duration: 2 minutes 14 seconds.
 
 
 Final regression testing on December 16, 2026: all four integration cases passed in 82.76 seconds after the rate-limiting exception update.

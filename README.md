@@ -347,7 +347,7 @@ Full integration suite: 4 passed in 80.65 seconds.
 
 After replacing RuntimeError with ToolError, the targeted rate-limiting integration test passed in 66.92 seconds.
 
-Linux and macOS execution remains pending CI validation.
+Cross-platform CI validation passed on Ubuntu, Windows, and macOS on December 16, 2026 (commit ce35850). Total workflow duration: 2 minutes 14 seconds.
 
 ## Dependency Verification
 
