@@ -8,7 +8,7 @@ from fastmcp.exceptions import ToolError
 URL = "http://127.0.0.1:8002/mcp"
 
 
-async def test_tenant(token, own_id, other_id, company):
+async def check_tenant(token, own_id, other_id, company):
     async with Client(URL, auth=token) as client:
         print(f"\nTesting {own_id}")
 
@@ -37,12 +37,12 @@ async def test_tenant(token, own_id, other_id, company):
 
 
 async def main():
-    await test_tenant(
+    await check_tenant(
         os.environ["TENANT_A_TOKEN"],
         "tenant-a", "tenant-b", "Company A"
     )
 
-    await test_tenant(
+    await check_tenant(
         os.environ["TENANT_B_TOKEN"],
         "tenant-b", "tenant-a", "Company B"
     )

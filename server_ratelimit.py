@@ -6,6 +6,8 @@ from collections import defaultdict, deque
 from threading import Lock
 
 from fastmcp import FastMCP
+from fastmcp.exceptions import ToolError
+from fastmcp.exceptions import ToolError
 from fastmcp.server.auth.providers.jwt import StaticTokenVerifier
 from fastmcp.server.dependencies import get_access_token
 
@@ -54,7 +56,7 @@ def check_rate_limit(tenant_id):
             history.popleft()
 
         if len(history) >= RATE_LIMIT:
-            raise RuntimeError(
+            raise ToolError(
                 "Rate limit exceeded: maximum 5 tool calls per 60 seconds"
             )
 
@@ -96,4 +98,3 @@ if __name__ == "__main__":
         host="127.0.0.1",
         port=8003
     )
-

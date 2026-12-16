@@ -1,10 +1,15 @@
 import asyncio
-from getpass import getpass
+import os
 from fastmcp import Client
 
 
 async def main():
-    token = getpass("Enter your bearer token: ")
+    token = os.environ.get("MCP_AUTH_TOKEN")
+
+    if not token:
+        raise RuntimeError(
+            "MCP_AUTH_TOKEN environment variable is not set."
+        )
 
     async with Client(
         "http://127.0.0.1:8001/mcp",
@@ -22,6 +27,9 @@ async def main():
         result = await client.call_tool(
             "add", {"a": 10, "b": 20}
         )
+
+        assert not result.is_error
+        assert result.data == 30
 
         print("\nCalculator result:", result.data)
         print("Execution error:", result.is_error)
